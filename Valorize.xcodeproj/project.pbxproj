@@ -85,6 +85,7 @@
 		F788E86B2EF1BCEC00A12DDC = {
 			isa = PBXGroup;
 			children = (
+				F788E8752EF1BCEC00A12DDC /* Products */,
 				F788E8A62EF1BDEA00A12DDC /* Docs */,
 				F788E8A52EF1BDD000A12DDC /* Resources */,
 				F788E8A42EF1BDA800A12DDC /* Services */,
@@ -95,7 +96,6 @@
 				F788E89F2EF1BD3E00A12DDC /* Models */,
 				F788E8842EF1BCF000A12DDC /* ValorizeTests */,
 				F788E88E2EF1BCF000A12DDC /* ValorizeUITests */,
-				F788E8752EF1BCEC00A12DDC /* Products */,
 			);
 			sourceTree = "<group>";
 		};
