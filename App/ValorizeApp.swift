@@ -9,9 +9,13 @@ import SwiftUI
 
 @main
 struct ValorizeApp: App {
+    @StateObject private var session = SessionManager()
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            if session.isLoggedIn{
+                HomeView().environmentObject(session)
+            }
         }
     }
 }

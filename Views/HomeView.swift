@@ -1,90 +1,59 @@
-//
-//  ContentView.swift
-//  Valorize
-//
-//  Created by Gisele Marins de Oliveira on 15/12/25.
-//
-
 import SwiftUI
-import CoreData
+import Lottie
 
-struct ContentView: View {
-    @State private var showContent = false   // controla a animação de aparecer
-
+struct HomeView: View {
+    @State private var showLogo = false
+    @State private var moveLogoLeft = false
+    @State private var showLetters = false
+    
     var body: some View {
         ZStack {
-            // Fundo preto
             Color.black.ignoresSafeArea()
+            let word = "alorize" // parte do texto depois do logo
 
-            VStack {
-                Spacer(minLength: 80)
+            HStack(spacing: 8) {
+                // LOGO
+                LottieView(name: "logo", loopMode: .playOnce)
+                    .frame(width: 140, height: 140)
+                    .opacity(showLogo ? 1 : 0)
+                    .offset(x: moveLogoLeft ? -70 : 0)
+                    .animation(.easeInOut(duration: 1), value: moveLogoLeft)
+                    .animation(.easeInOut(duration: 0.8), value: showLogo)
 
-                // BLOCO SUPERIOR: Logo + texto + frase
-                VStack(spacing: 8) {
-                    // HStack = logo + VALORIZE lado a lado
-                    HStack(spacing: 16) {
-                        Image("logo_valorize")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 48, height: 50)
-
-                        Text("VALORIZE")
-                            .font(.system(size: 42, weight: .semibold, design: .rounded))
-                            .foregroundColor(.white)
-                            .tracking(4)
+                // "aloriza"
+                HStack(spacing: 2) {
+                    ForEach(Array(word.enumerated()), id: \.offset) { index, letter in
+                        Text(String(letter))
+                            .font(.system(size: 40, weight: .heavy, design: .rounded))
+                            .animatedGradient( // aplica o gradiente animado
+                                colors: [
+                                    Color(red: 0.0, green: 0.36, blue: 0.75), // azul logo
+                                    .white                                     // branco
+                                ],
+                                duration: 4
+                            )
+                            .opacity(showLetters ? 1 : 0)
+                            .offset(x: showLetters ? -55 : 40)
+                            .offset(y: 0)
+                            .animation(
+                                .easeOut(duration: 0.3)
+                                    .delay(Double(index) * 0.15),
+                                value: showLetters
+                            )
                     }
-
-                    // Frase logo abaixo do valorize
-                    Text("Controle e inteligência financeira")
-                        .font(.system(size: 16, weight: .regular, design: .rounded))
-                        .foregroundColor(.white.opacity(0.85))
-                        .tracking(1.5)
                 }
-
-                Spacer()
-
-                // BOTÃO AZUL
-                Button {
-                    print("Começar pressionado")
-                } label: {
-                    Text("Começar")
-                        .font(.system(size: 18, weight: .medium, design: .rounded))
-                        .foregroundColor(.white)
-                        .frame(maxWidth: 220)
-                        .padding(.vertical, 14)
-                        .background(Color.blue)
-                        .cornerRadius(30)
-                        .shadow(color: Color.blue.opacity(0.5),
-                                radius: 8, x: 0, y: 4)
-                }
-                .padding(.bottom, 12)
-
-                // 🔹 Texto abaixo do botão
-                Button {
-                    print("Ir para tela de login")
-                } label: {
-                    Text("Já tem uma conta? Clique aqui para acessar")
-                        .font(.system(size: 15, weight: .regular, design: .rounded))
-                        .foregroundColor(.white.opacity(0.8))
-                        .underline(true, color: .white.opacity(0.6))
-                }
-                .padding(.bottom, 50)
-
             }
-            .padding(.horizontal, 24)
-            // --- Animação única para tudo ---
-            .opacity(showContent ? 1 : 0)
-            .scaleEffect(showContent ? 1 : 0.97)
-            .animation(.easeOut(duration: 1.2), value: showContent)
+            .frame(maxWidth: .infinity, alignment: .center)
         }
-        // Dispara a animação quando a tela aparecer
         .onAppear {
-            showContent = true
+            withAnimation { showLogo = true }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.8) {
+                withAnimation { showLetters = true }
+            }
         }
     }
 }
 
 #Preview {
-    ContentView()
+    HomeView()
 }
-

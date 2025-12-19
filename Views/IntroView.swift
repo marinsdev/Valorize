@@ -1,4 +1,5 @@
 import SwiftUI
+import Lottie
 
 struct IntroView: View {
     @State private var currentStep = 0
@@ -14,28 +15,28 @@ struct IntroView: View {
 
     var body: some View {
         ZStack {
-            
-            
+            // Fundo escuro
             Color.black.ignoresSafeArea()
 
-            VStack(spacing: 40) {
+            VStack(spacing: 60) {
                 Spacer(minLength: 60)
 
-                HStack(spacing: 14) {
-                    Image("logo_valorize")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 40, height: 40)
+                // Cabeçalho com logo animado
+                HStack(spacing: 0) {
+                    LottieView(name: "logo", loopMode: .loop)
+                        .frame(width: 95, height: 95)
 
                     Text("VALORIZE")
                         .font(.system(size: 36, weight: .bold, design: .rounded))
                         .foregroundColor(.white)
-                        .tracking(4)
+                        .tracking(1)
                 }
+                .frame(maxWidth: .infinity, alignment: .leading) // 👈 empurra o conjunto para a esquerda
+                .padding(.horizontal, 24)                       // 👈 controla o quanto da margem esquerda
                 .padding(.bottom, 10)
                 .transition(.opacity)
 
-                
+                // Título da etapa
                 Text(steps[currentStep].0)
                     .font(.system(size: 26, weight: .semibold, design: .rounded))
                     .foregroundColor(.white)
@@ -43,7 +44,7 @@ struct IntroView: View {
                     .transition(.opacity)
                     .id(currentStep)
 
-                //  Descrição da explicação
+                // Descrição da etapa
                 Text(steps[currentStep].1)
                     .font(.system(size: 17, weight: .regular, design: .rounded))
                     .foregroundColor(.white.opacity(0.85))
@@ -64,7 +65,7 @@ struct IntroView: View {
                 }
                 .padding(.bottom, 10)
 
-                
+                // Botão "Próximo" / "Começar agora"
                 Button {
                     if currentStep < steps.count - 1 {
                         withAnimation(.easeInOut(duration: 0.6)) {
@@ -95,4 +96,3 @@ struct IntroView: View {
 #Preview {
     IntroView()
 }
-

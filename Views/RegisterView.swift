@@ -1,13 +1,19 @@
 import SwiftUI
+import Lottie
 
 struct RegisterView: View {
     @State private var currentStep = 0
-    @State private var selectedOption: String? = nil
+    @State private var selectedOption: String?
+    @State private var showLogo = false
+    @State private var moveLogoLeft = false
+    @State private var showLetters = false
 
-    // Dados essenciais do formulário
-    @State private var nome: String = ""
-    @State private var email: String = ""
-    @State private var senha: String = ""
+    
+    @State private var nome = ""
+    @State private var email = ""
+    @State private var senha = ""
+    
+    @State private var showHeader = false // animação do cabeçalho
 
     private let steps = [
         "Qual é o seu principal objetivo financeiro?",
@@ -29,18 +35,27 @@ struct RegisterView: View {
             VStack(spacing: 32) {
                 Spacer(minLength: 60)
 
-                // Cabeçalho (logo e nome)
+                // Cabeçalho animado com logo e nome
                 HStack(spacing: 14) {
-                    Image("logo_valorize")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 38, height: 60)
+                    LottieView(name: "logo", loopMode: .playOnce)
+                        .frame(width: 95, height: 95)
+                        .opacity(showHeader ? 1 : 0)
+                        .offset(y: showHeader ? 0 : -20)
+                        .animation(.easeOut(duration: 1).delay(0.3), value: showHeader)
 
-                    Text("VALORIZE")
-                        .font(.system(size: 32, weight: .semibold, design: .rounded))
-                        .foregroundColor(.white)
-                        .tracking(4)
+                    Text("arolize")
+                        .font(.system(size: 34, weight: .heavy, design: .rounded))
+                        .animatedGradient(
+                            colors: [
+                                Color(red: 0.0, green: 0.36, blue: 0.75),
+                                .white
+                            ],
+                            duration: 4                        )
+                        .opacity(showHeader ? 1 : 0)
+                        .offset(y: showHeader ? 0 : -20)
+                        .animation(.easeOut(duration: 0.3).delay(0.5), value: showHeader)
                 }
+                
 
                 // Pergunta da etapa atual
                 Text(steps[currentStep])
@@ -49,10 +64,9 @@ struct RegisterView: View {
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, 20)
 
-                // Etapas de perguntas e formulário
+                // Etapas
                 Group {
                     if currentStep < 3 {
-                        // Etapas com perguntas
                         VStack(spacing: 16) {
                             ForEach(options[currentStep], id: \.self) { option in
                                 Button {
@@ -65,21 +79,23 @@ struct RegisterView: View {
                                         .padding(.vertical, 14)
                                         .background(
                                             RoundedRectangle(cornerRadius: 20)
-                                                .fill(selectedOption == option ?
-                                                      Color.blue.opacity(0.7) : Color.white.opacity(0.1))
+                                                .fill(selectedOption == option
+                                                      ? Color(red: 0.0, green: 0.36, blue: 0.75).opacity(0.7)
+                                                      : Color.white.opacity(0.1))
                                         )
                                         .overlay(
                                             RoundedRectangle(cornerRadius: 20)
-                                                .stroke(selectedOption == option ?
-                                                        Color.blue : Color.white.opacity(0.2), lineWidth: 2)
+                                                .stroke(selectedOption == option
+                                                        ? Color(red: 0.0, green: 0.36, blue: 0.75)
+                                                        : Color.white.opacity(0.2), lineWidth: 2)
                                         )
                                 }
                             }
                         }
                         .padding(.horizontal, 24)
-
+                        .transition(.opacity.combined(with: .move(edge: .bottom)))
                     } else {
-                        // Etapa final: formulário de cadastro
+                        // Etapa final: cadastro
                         VStack(spacing: 16) {
                             TextField("Nome completo", text: $nome)
                                 .padding()
@@ -102,21 +118,24 @@ struct RegisterView: View {
                                 .foregroundColor(.white)
                         }
                         .padding(.horizontal, 24)
+                        .transition(.opacity.combined(with: .move(edge: .bottom)))
                     }
                 }
 
                 Spacer()
 
-                // Indicadores de página
+                // Indicador de etapas
                 HStack(spacing: 8) {
                     ForEach(0..<steps.count, id: \.self) { index in
                         Circle()
-                            .fill(index == currentStep ? Color.blue : Color.white.opacity(0.3))
+                            .fill(index == currentStep
+                                  ? Color(red: 0.0, green: 0.36, blue: 0.75)
+                                  : Color.white.opacity(0.3))
                             .frame(width: 10, height: 10)
                     }
                 }
 
-                // Botões de navegação
+                // Botões
                 HStack(spacing: 20) {
                     if currentStep > 0 {
                         Button("Voltar") {
@@ -147,17 +166,19 @@ struct RegisterView: View {
                     .foregroundColor(.white)
                     .frame(maxWidth: currentStep > 0 ? 160 : .infinity)
                     .padding(.vertical, 12)
-                    .background(Color.blue)
+                    .background(Color(red: 0.0, green: 0.36, blue: 0.75))
                     .cornerRadius(25)
-                    .shadow(color: Color.blue.opacity(0.4), radius: 8, x: 0, y: 4)
+                    .shadow(color: Color(red: 0.0, green: 0.36, blue: 0.75).opacity(0.4), radius: 8, x: 0, y: 4)
                 }
                 .padding(.bottom, 60)
             }
             .padding(.horizontal, 24)
         }
+        .onAppear {
+            withAnimation { showHeader = true }
+        }
     }
 
-    // Simula o processo de finalização do cadastro
     private func cadastrarUsuario() {
         print("Cadastro finalizado:")
         print("Nome: \(nome)")
@@ -170,4 +191,3 @@ struct RegisterView: View {
 #Preview {
     RegisterView()
 }
-
