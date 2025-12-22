@@ -7,7 +7,7 @@
 
 import SwiftUI
 import CoreData
-
+import Lottie
 struct LoginView: View {
     @State private var email: String = ""
         @State private var password: String = ""
@@ -22,18 +22,19 @@ struct LoginView: View {
                     Spacer(minLength: 100)
                     
                     // ✨ LOGO + TEXTO "Entrar" lado a lado
-                    HStack(spacing: 12) {
-                        Image("logo_valorize")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 35, height: 35)
-                        
+                    HStack(spacing: 8) {
+                        LottieView(name: "logo", loopMode: .loop)
+                                        .frame(width: 95, height: 95)
+
                         Text("Entrar")
-                            .font(.system(size: 34, weight: .semibold, design: .rounded))
+                            .font(.system(size: 36, weight: .bold, design: .rounded))
                             .foregroundColor(.white)
+                            .tracking(1)
                     }
-                    .opacity(showContent ? 1 : 0)
-                    .animation(.easeOut(duration: 1.2), value: showContent)
+                    .frame(maxWidth: .infinity, alignment: .leading) // 👈 empurra o conjunto para a esquerd
+                    .padding(.horizontal, 24)                       // 👈 controla o quanto da margem esquerda
+                    .padding(.bottom, 10)
+                    .transition(.opacity)
                     
                     // Subtítulo
                     Text("Acesse sua conta para continuar")
